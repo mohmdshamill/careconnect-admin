@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", sans-serif;
+  --color-pine-50: #eff6f4;
+  --color-pine-100: #dcebe7;
+  --color-pine-200: #b9d7d0;
+  --color-pine-600: #12786d;
+  --color-pine-700: #0f6158;
+  --color-pine-800: #0c4a45;
+  --color-pine-900: #08332f;
+  --color-ink: #0f2328;
+  --color-muted: #51676c;
+  --color-line: #d9e5e3;
+  --color-marigold: #f4ac2b;
+  --color-marigold-soft: #fdf0d5;
+  --color-coral: #c23b2f;
+  --color-coral-soft: #fbe7e4;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition active:scale-[.98] disabled:opacity-50;
+}
+
+@layer base {
+  body { @apply bg-pine-50 font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+  :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] outline-none focus:border-pine-600 focus:ring-4 focus:ring-pine-100; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5; }
+  .btn-primary { @apply btn bg-pine-800 text-white hover:bg-pine-700; }
+  .btn-secondary { @apply btn border border-line bg-white hover:border-pine-600; }
+  .btn-danger { @apply btn border border-coral/30 bg-white text-coral hover:bg-coral-soft; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-line px-3 py-2.5 font-bold whitespace-nowrap text-muted; }
+  .table td { @apply border-b border-line px-3 py-3 align-top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
